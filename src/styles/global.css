@@ -1,0 +1,50 @@
+:root {
+    --bg: #ffffff;
+    --surface: #f4f7fb;
+    --text: #14213d;
+    --muted: #475569;
+    --accent: #0b5fff;
+    --accent-dark: #0847c2;
+    --border: #dbe3ee;
+    --radius: 12px;
+    --error: #b42318;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+}

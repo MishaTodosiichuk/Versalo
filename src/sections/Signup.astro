@@ -1,0 +1,56 @@
+---
+import Button from '../components/Button.astro';
+import FormField from '../components/FormField.astro';
+---
+
+<section class="signup" id="signup">
+    <div class="container">
+        <h2>Start translating today</h2>
+        <p class="lead">Leave your details and we will set up your store on the Starter plan.</p>
+
+        <form id="signup-form" novalidate>
+            <FormField name="name" label="Name" autocomplete="name" />
+            <FormField name="email" label="Email" type="email" autocomplete="email" />
+            <Button type="submit">Sign up for Starter</Button>
+            <p class="success" id="signup-success" role="status" hidden>
+                Thanks! You are on the list. We will email you shortly.
+            </p>
+        </form>
+    </div>
+</section>
+
+<script>
+    import '../scripts/signup-form';
+</script>
+
+<style>
+    .signup {
+        padding-block: 2.5rem 3rem;
+        background: var(--surface);
+    }
+
+    h2 {
+        font-size: 1.625rem;
+        text-align: center;
+    }
+
+    .lead {
+        margin: 0.5rem 0 1.5rem;
+        text-align: center;
+        color: var(--muted);
+    }
+
+    form {
+        max-width: 24rem;
+        margin-inline: auto;
+    }
+
+    .success {
+        margin-top: 1rem;
+        padding: 0.875rem 1rem;
+        font-weight: 600;
+        color: #14532d;
+        background: #e8f5ec;
+        border-radius: var(--radius);
+    }
+</style>

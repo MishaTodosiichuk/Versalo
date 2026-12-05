@@ -1,0 +1,60 @@
+---
+import Button from '../components/Button.astro';
+import { starterPlan } from '../data/pricing';
+---
+
+<section class="pricing" id="pricing">
+    <div class="container">
+        <h2>Simple pricing</h2>
+        <div class="card">
+            <h3>{starterPlan.name}</h3>
+            <p class="price"><span class="amount">{starterPlan.price}</span>{starterPlan.period}</p>
+            <ul>
+                {starterPlan.features.map((feature) => <li>{feature}</li>)}
+            </ul>
+            <Button href="#signup">Get started</Button>
+        </div>
+    </div>
+</section>
+
+<style>
+    .pricing {
+        padding-block: 2.5rem 3rem;
+    }
+
+    h2 {
+        margin-bottom: 1.5rem;
+        font-size: 1.625rem;
+        text-align: center;
+    }
+
+    .card {
+        max-width: 22rem;
+        margin-inline: auto;
+        padding: 1.5rem;
+        border: 2px solid var(--accent);
+        border-radius: var(--radius);
+        text-align: center;
+    }
+
+    h3 {
+        font-size: 1.25rem;
+    }
+
+    .price {
+        margin-block: 0.5rem 1.25rem;
+        color: var(--muted);
+    }
+
+    .amount {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    ul {
+        display: grid;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+</style>

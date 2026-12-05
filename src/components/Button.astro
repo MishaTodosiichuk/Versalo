@@ -1,0 +1,49 @@
+---
+interface Props {
+    href?: string;
+    type?: 'button' | 'submit';
+}
+
+const { href, type = 'button' } = Astro.props;
+---
+
+{
+    href ? (
+    <a class="button" href={href}>
+        <slot />
+    </a>
+        ) : (
+    <button class="button" {type}>
+        <slot />
+    </button>
+        )
+    }
+
+<style>
+    .button {
+        display: inline-block;
+        padding: 0.875rem 1.5rem;
+        border-radius: var(--radius);
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    button.button {
+        border: 0;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+        background: var(--accent-dark);
+    }
+
+    .button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+</style>

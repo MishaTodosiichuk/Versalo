@@ -1,0 +1,47 @@
+---
+import { site } from '../data/site';
+import { starterPlan } from '../data/pricing';
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const { title = site.title, description = site.description } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(site.ogImage, Astro.site).href;
+
+const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: site.name,
+    description,
+    image,
+    offers: {
+        '@type': 'Offer',
+        name: starterPlan.name,
+        price: starterPlan.price.replace(/[^\d.]/g, ''),
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: canonical,
+    },
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={site.ogImageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

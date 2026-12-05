@@ -1,0 +1,33 @@
+---
+import Button from '../components/Button.astro';
+---
+
+<section class="hero">
+    <div class="container">
+        <h1>Sell in 30 languages by Friday</h1>
+        <p class="lead">
+            Versalo translates your Shopify store into 30 languages in one click. No developers, no
+            copy-pasting, no waiting on agencies.
+        </p>
+        <Button href="#signup">Start translating</Button>
+    </div>
+</section>
+
+<style>
+    .hero {
+        padding-block: 3rem 2.5rem;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 8vw, 3.25rem);
+        line-height: 1.15;
+    }
+
+    .lead {
+        max-width: 36rem;
+        margin: 1rem auto 1.75rem;
+        font-size: 1.125rem;
+        color: var(--muted);
+    }
+</style>
