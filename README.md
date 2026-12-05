@@ -60,7 +60,7 @@ export default defineConfig({
 ## Checks
 
 - 390 px phone width: no horizontal scroll
-- Mobile PageSpeed (pagespeed.web.dev, production URL): **-**
+- - PageSpeed Insights (production URL): 100 / 100 / 100 / 100 on mobile and desktop (Performance, Accessibility, Best Practices, SEO)
 - Empty name and invalid email show errors next to the fields
 - Valid form shows the success message without reloading; `window.dataLayer` receives exactly one `generate_lead` object
 - Invalid submits push nothing to `dataLayer`
